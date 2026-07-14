@@ -1,0 +1,70 @@
+/*
+ * listing-page.css
+ * -----------------
+ * Page-level layout: the max-width container, the two-column body (details +
+ * booking column) and the full-width section dividers. Individual sections keep
+ * their own styles in their component CSS files.
+ */
+
+.listing {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+/* Two-column region under the gallery */
+.listing-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 0 96px;
+  margin-top: 8px;
+}
+
+.listing-main {
+  min-width: 0;
+  padding-top: 20px;
+}
+
+/* Section spacing + dividers inside the left column */
+.listing-main .divider {
+  margin: 32px 0;
+}
+
+/* Full-width dividers between the big bottom sections */
+.container-divider {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* Section headings shared across the page */
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+/* Generic bordered pill button (e.g. "Show all 50 amenities") */
+.btn-outline {
+  border: 1px solid #222222;
+  border-radius: 8px;
+  padding: 13px 23px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #fff;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.btn-outline:hover {
+  background: var(--bg-hover);
+}
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+/* The bottom sections sit in the same centered container, with generous
+   vertical breathing room between them (matching the reference). */
+.section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px;
+  scroll-margin-top: 96px;
+}

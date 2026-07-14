@@ -1,0 +1,40 @@
+/* amenities.css – "What this place offers" */
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 24px;
+  row-gap: 4px;
+}
+
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  font-size: 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+/* The last row in each column has no bottom border */
+.amenity:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.amenity svg {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+/* Not-offered amenities: struck through + greyed, including the icon */
+.amenity--unavailable {
+  color: #b0b0b0;
+  text-decoration: line-through;
+}
+.amenity--unavailable svg {
+  color: #b0b0b0;
+}
+
+.amenities-show-all {
+  margin-top: 24px;
+}

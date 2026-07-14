@@ -1,0 +1,184 @@
+/* reviews.css – rating summary, breakdown, and review cards */
+
+/* ----- Guest favourite header ----- */
+.guest-fav {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+.guest-fav-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.guest-fav-number {
+  font-size: 66px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.guest-fav-title {
+  font-size: 30px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.guest-fav-subtitle {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-top: 10px;
+  line-height: 1.4;
+}
+.guest-fav-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ----- Breakdown row ----- */
+.rating-breakdown {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(6, 1fr);
+  margin: 40px 0;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.breakdown-heading {
+  font-size: 15px;
+  font-weight: 600;
+}
+.breakdown-overall {
+  padding-right: 24px;
+}
+.breakdown-bars {
+  margin-top: 8px;
+}
+.breakdown-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.breakdown-bar-label {
+  font-size: 12px;
+  color: var(--text-primary);
+  width: 8px;
+}
+.breakdown-bar-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #e4e4e4;
+  overflow: hidden;
+}
+.breakdown-bar-fill {
+  display: block;
+  height: 100%;
+  background: #222;
+  border-radius: 2px;
+}
+
+/* Category columns, each divided by a thin left border */
+.breakdown-cat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-left: 1px solid var(--border-light);
+  min-height: 92px;
+}
+.breakdown-cat-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.breakdown-cat-value {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.breakdown-cat svg {
+  margin-top: auto;
+  color: var(--text-primary);
+}
+
+/* ----- Topic chips ----- */
+.review-topics {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 40px;
+  scrollbar-width: none;
+}
+.review-topics::-webkit-scrollbar { display: none; }
+.review-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 15px;
+}
+.review-topic-emoji { font-size: 18px; line-height: 1; }
+.review-topic-name { font-weight: 600; }
+.review-topic-count { color: var(--text-muted); }
+
+/* ----- Individual review cards ----- */
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  row-gap: 40px;
+  margin-bottom: 40px;
+}
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.review-avatar--photo { object-fit: cover; }
+.review-avatar--letter { color: #767676; }
+.review-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.review-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.review-stars {
+  display: inline-flex;
+  gap: 1px;
+}
+.review-text {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.reviews-show-all {
+  margin-top: 8px;
+}

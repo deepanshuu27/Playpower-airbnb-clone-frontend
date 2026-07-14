@@ -1,0 +1,72 @@
+/* gallery.css – hero photo grid */
+
+.gallery {
+  position: relative;
+  scroll-margin-top: 90px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  /* Slightly wider/shorter than square, matching the reference proportions */
+  aspect-ratio: 2.22 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery-cell {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The large image spans both rows in the first column */
+.gallery-cell--0 {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+}
+
+.gallery-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Subtle darken-on-hover, matching Airbnb */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.2s ease;
+}
+.gallery-cell:hover .gallery-overlay {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* "Show all photos" button, bottom-right of the grid */
+.gallery-show-all {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.gallery-show-all:hover {
+  background: var(--bg-hover);
+}
+.gallery-show-all:active {
+  transform: scale(0.96);
+}

@@ -1,0 +1,149 @@
+/* calendar.css – two-month date range picker */
+
+.calendar {
+  position: relative;
+  margin-top: 24px;
+}
+
+/* Prev/next arrows overlaid on the top row */
+.calendar-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.calendar-arrow {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+.calendar-arrow:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.calendar-arrow:disabled {
+  color: #d0d0d0;
+  cursor: default;
+}
+
+.calendar-months {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 56px;
+}
+
+.month-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.month-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+.month-weekdays span {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* Each day is a square cell; the number sits in a circle inside it */
+.day {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+}
+.day--empty {
+  visibility: hidden;
+}
+
+.day-num {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+.day:not(.day--disabled):hover .day-num {
+  border-color: #222;
+}
+
+.day--disabled {
+  color: #c2c2c2;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+/* In-range days get a light grey bar */
+.day--in-range {
+  background: #f7f7f7;
+}
+
+/* Range endpoints: black filled circle. The ::before draws the connecting
+   grey bar on the inner side so the range looks continuous. */
+.day--start,
+.day--end {
+  color: #fff;
+}
+.day--start .day-num,
+.day--end .day-num {
+  background: #222;
+}
+.day--start::before,
+.day--end::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: #f7f7f7;
+}
+.day--start::before {
+  right: 0;
+}
+.day--end::before {
+  left: 0;
+}
+
+.calendar-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.calendar-clear {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 8px;
+  border-radius: 8px;
+}
+.calendar-clear:hover {
+  background: var(--bg-hover);
+}

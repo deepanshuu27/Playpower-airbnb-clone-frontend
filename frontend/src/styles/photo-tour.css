@@ -1,0 +1,176 @@
+/* photo-tour.css – full-screen photo gallery overlay */
+
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  animation: tour-in 0.3s ease;
+}
+@keyframes tour-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Sticky top bar ----- */
+.tour-topbar {
+  position: relative;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: #fff;
+  flex-shrink: 0;
+}
+.tour-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background 0.15s ease;
+}
+.tour-icon-btn:hover {
+  background: var(--bg-hover);
+}
+.tour-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 600;
+}
+.tour-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+.tour-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: background 0.15s ease;
+}
+.tour-text-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* ----- Scroll area ----- */
+.tour-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+.tour-content {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+}
+
+/* ----- Thumbnail navigation ----- */
+.tour-thumbs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.tour-thumb {
+  text-align: left;
+}
+.tour-thumb-img {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.tour-thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.tour-thumb:hover .tour-thumb-img img {
+  transform: scale(1.05);
+}
+.tour-thumb-label {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* ----- Room section ----- */
+.tour-section {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 72px;
+  padding: 24px 0;
+  align-items: start;
+}
+/* The room name/tags stay pinned beside the photos while that room's
+   photos scroll past, then release when the section ends. */
+.tour-section-text {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+.tour-section-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.tour-section-tags {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.tour-photos {
+  display: grid;
+  gap: 12px;
+  /* Fixed image width; pushed to the right edge of the images column */
+  max-width: 458px;
+  margin-left: auto;
+}
+.tour-photos--single {
+  grid-template-columns: 1fr;
+}
+.tour-photos--pair {
+  grid-template-columns: 1fr 1fr;
+}
+.tour-photos--many {
+  grid-template-columns: 1fr 1fr;
+}
+/* In "many" layout the first photo spans both columns */
+.tour-photos--many .tour-photo:first-child {
+  grid-column: 1 / -1;
+}
+
+.tour-photo {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+.tour-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.tour-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.2s ease;
+}
+.tour-photo:hover .tour-photo-overlay {
+  background: rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,143 @@
+/* header.css – top navigation bar */
+
+.header {
+  border-bottom: 1px solid var(--border-light);
+  background: #fff;
+}
+
+.header-inner {
+  max-width: 2560px;
+  margin: 0 auto;
+  height: var(--header-height);
+  padding: 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+/* Brand logo: belo mark + "airbnb" wordmark */
+.airbnb-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.airbnb-logo-text {
+  color: var(--rausch);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ----- Center search pill ----- */
+.header-search {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 8px 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+.header-search:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.header-search-house {
+  display: flex;
+  align-items: center;
+  padding: 0 2px 0 4px;
+}
+
+.search-segment {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 24px;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+.search-segment:hover {
+  background: var(--bg-hover);
+}
+.search-segment--muted {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.search-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--rausch);
+  color: #fff;
+  transition: background 0.15s ease;
+}
+.search-btn:hover {
+  background: var(--rausch-dark);
+}
+
+/* ----- Right controls ----- */
+.header-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-host {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 15px;
+  border-radius: 22px;
+  transition: background 0.15s ease;
+}
+.header-host:hover {
+  background: var(--bg-hover);
+}
+
+.header-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+.header-icon-btn:hover {
+  background: var(--bg-hover);
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  transition: box-shadow 0.15s ease;
+}
+.header-menu:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}

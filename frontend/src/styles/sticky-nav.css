@@ -1,0 +1,96 @@
+/* sticky-nav.css – compact section nav that appears on scroll */
+
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid var(--border-light);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.sticky-nav.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.sticky-nav-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sticky-tabs {
+  display: flex;
+  gap: 8px;
+  height: 100%;
+}
+.sticky-tab {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0 4px;
+  height: 100%;
+}
+.sticky-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #222;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.sticky-tab:hover::after {
+  transform: scaleX(1);
+  background: #ccc;
+}
+.sticky-tab.is-active::after {
+  transform: scaleX(1);
+  background: #222;
+}
+
+.sticky-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.sticky-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+.sticky-rating-value {
+  font-weight: 600;
+}
+.sticky-rating-dot {
+  color: var(--text-muted);
+}
+.sticky-rating-reviews {
+  text-decoration: underline;
+  color: var(--text-primary);
+}
+
+.sticky-reserve {
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: var(--reserve-gradient);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter 0.15s ease;
+}
+.sticky-reserve:hover {
+  filter: brightness(0.96);
+}

@@ -1,0 +1,15 @@
+# Render Blueprint for the backend API.
+# In Render: New → Blueprint → pick this repo. It deploys the Express API from
+# the backend/ folder. Copy the resulting URL into the frontend's VITE_API_URL.
+services:
+  - type: web
+    name: airbnb-clone-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

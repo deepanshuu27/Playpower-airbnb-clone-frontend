@@ -1,0 +1,41 @@
+/* title-bar.css – listing title + Share/Save row */
+
+.title-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.title-bar-heading {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.title-bar-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.title-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: background 0.15s ease;
+}
+.title-action:hover {
+  background: var(--bg-hover);
+}
+
+.title-heart.is-saved {
+  color: var(--rausch);
+}

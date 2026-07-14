@@ -1,0 +1,105 @@
+/* lightbox.css – single-photo viewer (white theme, matching the reference) */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  animation: lightbox-in 0.2s ease;
+}
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ----- Top bar ----- */
+.lightbox-topbar {
+  position: relative;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+.lightbox-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+.lightbox-icon-btn:hover {
+  background: var(--bg-hover);
+}
+.lightbox-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 600;
+}
+.lightbox-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lightbox-counter {
+  font-size: 15px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Stage ----- */
+.lightbox-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 80px 48px;
+  position: relative;
+}
+.lightbox-img {
+  max-width: min(1120px, 82vw);
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 8px;
+  animation: img-fade 0.25s ease;
+}
+@keyframes img-fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* ----- Arrows: thin dark circles on white ----- */
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  border: 1px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.lightbox-arrow--prev { left: 24px; }
+.lightbox-arrow--next { right: 24px; }
+/* No "rise" on hover – just a subtle background fill */
+.lightbox-arrow:hover:not(:disabled) {
+  background: #f7f7f7;
+}
+.lightbox-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}

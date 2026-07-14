@@ -1,0 +1,10 @@
+/* availability.css – calendar section heading */
+
+.availability-title {
+  margin-bottom: 4px;
+}
+.availability-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}

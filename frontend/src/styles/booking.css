@@ -1,0 +1,259 @@
+/* booking.css – offer card + booking card (right column) */
+
+.booking-col {
+  position: relative;
+}
+.booking-sticky {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ----- Offer / promo card ----- */
+.offer-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.offer-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.offer-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.offer-link {
+  font-size: 14px;
+  text-decoration: underline;
+  color: var(--text-primary);
+  align-self: flex-start;
+  text-align: left;
+}
+.offer-claim {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--bg-grey);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.offer-claim:hover {
+  background: #e7e7e7;
+}
+
+/* ----- Booking card ----- */
+.booking-card {
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.booking-price {
+  margin-bottom: 20px;
+}
+.booking-price-amount {
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.booking-price-nights {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+/* Dates + guests inputs, drawn as one rounded bordered block */
+.booking-fields {
+  border: 1px solid #b0b0b0;
+  border-radius: 8px;
+}
+.booking-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.booking-field {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 2px;
+}
+.booking-field--right {
+  border-left: 1px solid #b0b0b0;
+}
+.booking-field-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+.booking-field-value {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.booking-guests-wrap {
+  position: relative;
+}
+.booking-guests {
+  width: 100%;
+  border-top: 1px solid #b0b0b0;
+  position: relative;
+  padding-right: 40px; /* leave room for the chevron */
+}
+.booking-guests svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-primary);
+  transition: transform 0.15s ease;
+}
+.booking-guests svg.is-open {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Guests dropdown with a stepper */
+.guests-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border-light);
+  padding: 20px;
+}
+.guests-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.guests-row-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.guests-row-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.guests-stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guests-step {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #b0b0b0;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease;
+}
+.guests-step:hover:not(:disabled) {
+  border-color: #222;
+}
+.guests-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.guests-count {
+  min-width: 20px;
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.guests-done {
+  display: block;
+  margin: 14px 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.booking-cancellation {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 16px 0;
+}
+.booking-cancellation strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Reserve button with Airbnb's pink gradient */
+.booking-reserve {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--reserve-gradient);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.booking-reserve:hover {
+  filter: brightness(0.96);
+}
+.booking-reserve:active {
+  transform: scale(0.99);
+}
+
+.booking-note {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-top: 16px;
+}
+.booking-reserve:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.booking-confirmed {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-tag);
+  margin-top: 16px;
+}
+.booking-error {
+  text-align: center;
+  font-size: 13px;
+  color: #c13515;
+  margin-top: 16px;
+}
+
+/* Report link below the card */
+.booking-report {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.booking-report .report-link {
+  text-decoration: underline;
+  font-weight: 600;
+  color: inherit;
+}
+.booking-report:hover {
+  color: var(--text-primary);
+}

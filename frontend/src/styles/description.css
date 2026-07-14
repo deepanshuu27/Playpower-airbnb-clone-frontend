@@ -1,0 +1,51 @@
+/* description.css – listing description with show more/less */
+
+/* "Some info has been automatically translated" banner */
+.desc-translated {
+  background: var(--bg-grey);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+.desc-translated a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Body – collapsed shows ~4 lines with a fade-out to white */
+.desc-body {
+  position: relative;
+}
+.desc-body.is-collapsed {
+  max-height: 6.2em;
+  overflow: hidden;
+}
+.desc-body.is-collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.2em;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  pointer-events: none;
+}
+
+.desc-text {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+.desc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+}

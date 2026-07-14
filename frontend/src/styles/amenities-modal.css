@@ -1,0 +1,95 @@
+/* amenities-modal.css – "What this place offers" dialog */
+
+.am-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  animation: am-fade 0.2s ease;
+}
+@keyframes am-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.am-panel {
+  background: #fff;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  animation: am-rise 0.2s ease;
+}
+@keyframes am-rise {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+}
+
+.am-panel-head {
+  flex-shrink: 0;
+  padding: 16px 24px;
+}
+.am-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+.am-close:hover {
+  background: var(--bg-hover);
+}
+
+.am-panel-body {
+  overflow-y: auto;
+  padding: 0 48px 48px;
+}
+.am-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.am-group {
+  margin-top: 28px;
+}
+.am-group-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.am-list {
+  display: flex;
+  flex-direction: column;
+}
+.am-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  font-size: 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+.am-item svg {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+.am-item--unavailable {
+  color: #b0b0b0;
+  text-decoration: line-through;
+}
+.am-item--unavailable svg {
+  color: #b0b0b0;
+}

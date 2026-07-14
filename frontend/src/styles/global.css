@@ -1,0 +1,120 @@
+/*
+ * global.css
+ * -----------
+ * App-wide design tokens (colours, spacing, shadows), a light CSS reset, and a
+ * few shared helpers. Every component file styles only its own classes; the
+ * values below keep the whole app consistent with Airbnb's look.
+ */
+
+:root {
+  /* Brand + text colours (taken from Airbnb's palette) */
+  --rausch: #ff385c;              /* Airbnb pink/red */
+  --rausch-dark: #e00b41;
+  --reserve-gradient: linear-gradient(to right, #e61e4d 0%, #e31c5f 50%, #d70466 100%);
+
+  --text-primary: #222222;
+  --text-secondary: #6a6a6a;
+  --text-muted: #717171;
+
+  --border: #dddddd;
+  --border-light: #ebebeb;
+  --bg: #ffffff;
+  --bg-hover: #f7f7f7;
+  --bg-grey: #f2f2f2;
+  --green-tag: #008a05;
+
+  /* Layout */
+  --content-width: 1120px;
+  --header-height: 80px;
+
+  /* Elevation */
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-header: 0 1px 0 rgba(0, 0, 0, 0.08);
+
+  --font: "Airbnb Cereal VF", "Circular", -apple-system, BlinkMacSystemFont,
+    "Roboto", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Consistent, visible focus ring for keyboard users (removed for mouse clicks) */
+:focus-visible {
+  outline: 2px solid #222222;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Shared page container. Uses padding-left/right (not the `padding` shorthand)
+   so it never resets a padding-top set by a co-class like `.listing`. */
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Section divider used between page sections */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 0;
+}
+
+/* Prevent background scroll when a full-screen overlay is open */
+body.no-scroll {
+  overflow: hidden;
+}

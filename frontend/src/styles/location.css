@@ -1,0 +1,125 @@
+/* location.css – map placeholder + neighbourhood highlights */
+
+.location-map {
+  position: relative;
+  height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eaf0e6;
+}
+
+/* Two coloured regions to suggest water/land, like a zoomed-out map */
+.map-region {
+  position: absolute;
+  inset: 0;
+}
+.map-region--water {
+  background: #a9cbe8;
+  clip-path: polygon(0 0, 32% 0, 20% 100%, 0 100%);
+}
+.map-region--land {
+  background: #e5ebdd;
+  clip-path: polygon(32% 0, 100% 0, 100% 100%, 20% 100%);
+}
+/* faint tile grid */
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+/* soft highlighted areas (approximate neighbourhood) */
+.map-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(147, 197, 148, 0.5), rgba(147, 197, 148, 0));
+}
+.map-glow--1 { top: 22%; left: 26%; width: 150px; height: 150px; }
+.map-glow--2 { top: 48%; left: 62%; width: 220px; height: 220px; }
+
+/* Home marker (black circle + white house) */
+.map-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Map control buttons */
+.map-ctrl {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease;
+}
+.map-ctrl:hover {
+  background: var(--bg-hover);
+}
+.map-search {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  border-radius: 50%;
+}
+.map-zoom {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.map-zoom .map-ctrl {
+  border-radius: 0;
+  box-shadow: none;
+}
+.map-zoom .map-ctrl:first-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.location-caption {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.location-subheading {
+  margin-top: 32px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.location-text {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  max-width: 760px;
+}
+.location-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+}

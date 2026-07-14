@@ -1,0 +1,170 @@
+/* host.css – "Meet your host" section */
+
+.host-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ----- Host profile card ----- */
+.host-card {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--border-light);
+}
+.host-card-main {
+  text-align: center;
+}
+.host-avatar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px;
+}
+.host-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.host-verified {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  line-height: 0;
+}
+.host-name {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.host-role {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.host-stats {
+  display: flex;
+  flex-direction: column;
+}
+.host-stat {
+  padding: 8px 0;
+}
+.host-stat-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.host-stat-label {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.host-stat-divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 0;
+}
+
+/* ----- Co-hosts ----- */
+.cohosts-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.cohosts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 24px;
+}
+.cohost {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cohost-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.cohost-avatar--letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #444;
+}
+.cohost-name {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ----- Row 2: facts + host details ----- */
+.host-layout--details {
+  margin-top: 36px;
+  align-items: start;
+}
+
+.host-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.host-fact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+.host-fact svg {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.host-details-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.host-detail-line {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.host-message {
+  margin-top: 16px;
+  padding: 13px 24px;
+  border-radius: 8px;
+  background: var(--bg-grey);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.host-message:hover {
+  background: #e7e7e7;
+}
+.host-protection {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+.host-protection svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
